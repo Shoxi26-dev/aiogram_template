@@ -36,3 +36,4 @@ echo "BOT_TOKEN=ТОКЕН_ТВОЕГО_БОТА" > .env
 ```commandline
 watchfiles "python main.py" .
 ```
+# aiogram_template
