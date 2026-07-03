@@ -1,17 +1,39 @@
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 from aiogram.utils.keyboard import ReplyKeyboardBuilder
-from aiogram.types import ReplyKeyboardMarkup
+
+import logging
+from app.utils.logger_config import setup_logger
 
 
-def custom_builder(
-        params: list[str] | None
+setup_logger()
+logger = logging.getLogger(__name__)
 
-) -> ReplyKeyboardMarkup:
-    builder = ReplyKeyboardBuilder()
+def start_menu_keyboard() -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="📝 Регистрация")],
+            [KeyboardButton(text="✂️ Записаться")],
+            [KeyboardButton(text="📖 Активные записи")],
+            [KeyboardButton(text="🎄 Помощь")]
+        ],
+        resize_keyboard=True,
+        input_field_placeholder="Выберите действие:",
+        one_time_keyboard=True
+    )
 
-    for i in params:
-        builder.button(
-            text=f"{i}",
 
-        )
-        builder.adjust(1)
-    return builder.as_markup(resize_keyboard=True)
+
+
+def contact_keyboard():
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [
+                KeyboardButton(
+                    text="Поделиться контактом",
+                    request_contact=True
+                )
+            ]
+        ],
+        resize_keyboard=True,
+        one_time_keyboard=True
+    )
